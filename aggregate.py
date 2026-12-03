@@ -106,6 +106,7 @@ plt.close()
 # and applies a cleaner default style so it needs less code to look more polished.
 
 print("---Exercise 6---")
+# Multiple aggregations: Which region has the most orders and the highest average order value?
 # Multiple aggregations with .agg()
 
 summary = df.groupby("region").agg(
