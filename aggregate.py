@@ -122,3 +122,27 @@ print(f"Most orders: {most_orders} | Highest avg order value: {highest_aov}")
 
 # Answer: <region> has the most orders. <region> has the highest average order value.
 
+# 1. Could someone who has never seen this dataset get the key finding in 10 seconds?
+#    For the most part yes. Each chart has a descriptive title, labeled axes, and a chart type
+#    (bars for categories, a line for the monthly trend). The one thing I would
+#    improve is the Q3 histogram: a viewer can't see at a glance that the distribution is
+#    skewed or where the mean and median are, so I would add vertical lines marking the
+#    mean ($388.70) and median ($143.00) and put the skew in the title.
+#
+# 2. Findings with context:
+#    Q1: The South region drove $577,070.57 in revenue, which is 28.9% above the
+#        average region.
+#    Q2: December (month 12) drove $195,270.51 in revenue, which is 29.7% above the
+#        monthly average of $150,502.09.
+#    Q3: The median order is $143.00 and a mean of $388.70 (skew = 3.90), so the
+#        distribution is right-skewed. A few large orders pull increase the 
+#        mean, so the median is the better measure of the typical order.
+#
+# 3. What felt difficult or unclear: The hardest part for me was turning the results into
+#    sentences with context. Calculating "percent above average" meant comparing the top
+#    value to the mean (for example, South's $577,070.57 and the average region), and
+#    I had to be careful to use the right average for each chart: the average region for
+#    Q1 and the average month for Q2. Choosing a useful Q4 question was also hard at
+#    first because it had to be something a manager would read and act. I determined revenue by
+#    day of the week which could help with promotions. For the capstone I
+#    will plan my business questions and double-check each calculation.
