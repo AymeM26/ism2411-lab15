@@ -121,3 +121,4 @@ highest_aov = summary.loc[summary["avg_order_value"].idxmax(), "region"]
 print(f"Most orders: {most_orders} | Highest avg order value: {highest_aov}")
 
 # Answer: <region> has the most orders. <region> has the highest average order value.
+
