@@ -50,3 +50,21 @@ peak = monthly.loc[monthly["revenue"].idxmax()]
 avg_month = monthly["revenue"].mean()
 pct_above = (peak["revenue"] / avg_month - 1) * 100
 print(f"Q2: Month {int(peak['month'])} was the peak at ${peak['revenue']:,.2f}, {pct_above:.1f}% above the monthly average of ${avg_month:,.2f}.")
+
+print("---Exercise 3---")
+# Q3: What does a typical order look like?
+# The distribtion is right-skewed becase mean is greater than median. The few large orgers
+# pull the mean up. An analyst should use the median to describe a typical order.  
+
+plt.figure(figsize=(8, 5))
+plt.hist(df["revenue"], bins=20, color="darkorange", edgecolor="black")
+plt.title("Distribution of Order Size")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png", dpi=150)
+plt.close()
+
+median_order = df["revenue"].median()
+mean_order = df["revenue"].mean()
+print(f"Q3: Median order = ${median_order:,.2f}, Mean order = ${mean_order:,.2f}, Skew = {df['revenue'].skew():.2f}")
