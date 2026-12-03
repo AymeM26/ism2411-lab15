@@ -68,3 +68,25 @@ plt.close()
 median_order = df["revenue"].median()
 mean_order = df["revenue"].mean()
 print(f"Q3: Median order = ${median_order:,.2f}, Mean order = ${mean_order:,.2f}, Skew = {df['revenue'].skew():.2f}")
+
+print("---Exercise 4---")
+# Q4: Which day of the week generates the most revenue?
+# Chart choice: a bar chart fits because days are discrete categories
+# and bars make it easy to compare totals across them.
+
+df["weekday"] = df["order_date"].dt.day_name()
+day_order = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+by_day = df.groupby("weekday")["revenue"].sum().reindex(day_order).reset_index()
+
+plt.figure(figsize=(9, 5))
+plt.bar(by_day["weekday"], by_day["revenue"], color="mediumpurple")
+plt.title("Total Revenue by Day of the Week")
+plt.xlabel("Day of the Week")
+plt.ylabel("Total Revenue ($)")
+plt.xticks(rotation=30)
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png", dpi=150)
+plt.close()
+
+best_day = by_day.loc[by_day["revenue"].idxmax()]
+print(f"Q4: {best_day['weekday']} is the strongest day with ${best_day['revenue']:,.2f}.")
