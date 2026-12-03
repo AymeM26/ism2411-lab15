@@ -90,3 +90,17 @@ plt.close()
 
 best_day = by_day.loc[by_day["revenue"].idxmax()]
 print(f"Q4: {best_day['weekday']} is the strongest day with ${best_day['revenue']:,.2f}.")
+
+print("---Exercise 5---")
+
+plt.figure(figsize=(8, 5))
+sns.barplot(data=rev, x="region", y="revenue", hue="region", palette="Blues_d", legend=False)
+plt.title("Total Revenue by Region")
+plt.xlabel("Region")
+plt.ylabel("Total Revenue ($)")
+plt.tight_layout()
+plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
+plt.close()
+
+# Seaborn vs matplotlib: Seaborn takes the DataFrame directly with x= and y= column names
+# and applies a cleaner default style so it needs less code to look more polished.
