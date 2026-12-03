@@ -104,3 +104,19 @@ plt.close()
 
 # Seaborn vs matplotlib: Seaborn takes the DataFrame directly with x= and y= column names
 # and applies a cleaner default style so it needs less code to look more polished.
+
+print("---Exercise 6---")
+# Multiple aggregations with .agg()
+
+summary = df.groupby("region").agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("revenue", "count"),
+).reset_index()
+summary["avg_order_value"] = summary["total_revenue"] / summary["order_count"]
+print(summary)
+
+most_orders = summary.loc[summary["order_count"].idxmax(), "region"]
+highest_aov = summary.loc[summary["avg_order_value"].idxmax(), "region"]
+print(f"Most orders: {most_orders} | Highest avg order value: {highest_aov}")
+
+# Answer: <region> has the most orders. <region> has the highest average order value.
